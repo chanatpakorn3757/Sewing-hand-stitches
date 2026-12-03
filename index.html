@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="abyssal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SEIKO // HOME ECONOMICS — การเนา ด้นถอยหลัง และสอยซ่อนด้าย</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23040811'/%3E%3Cline x1='22' y1='78' x2='78' y2='22' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M28 72 C45 88, 82 55, 68 32' fill='none' stroke='%23f472b6' stroke-width='4' stroke-dasharray='6 5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="global-header">
+    <div class="brand-group">
+      <a class="btn" href="https://chanatpakorn3757.github.io/SeikoKam/" title="กลับหน้าหลัก SEIKO">◀ SEIKO</a>
+      <div class="brand">
+        <h1>SEIKO // HOME ECON <span class="topic-pill">การเย็บผ้าด้วยมือ • HAND STITCH LAB</span></h1>
+      </div>
+    </div>
+
+    <div class="global-controls">
+      <button class="btn" id="themeBtn" title="เปลี่ยนธีมสี">
+        <span class="theme-swatch"></span>
+        <span id="themeLabel">ABYSSAL</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="view-container">
+    <!-- MODE TABS -->
+    <div class="mode-tabs">
+      <button class="m-tab active" data-mode="sim">1. ห้องจำลองการเดินเข็ม (เนา / ด้นถอยหลัง / สอยซ่อนด้าย)</button>
+      <button class="m-tab" data-mode="compare">2. สรุปหลักการ &amp; ตารางเปรียบเทียบ</button>
+      <button class="m-tab" data-mode="quiz">3. แบบทดสอบเลือกใช้ฝีเข็ม</button>
+    </div>
+
+    <!-- ============================================================
+         MODE 1: INTERACTIVE STITCH SIMULATOR
+         ============================================================ -->
+    <section class="mode-section" id="mode-sim">
+      <div class="lab-layout">
+        <!-- LEFT: STITCH SIMULATOR CANVAS -->
+        <div class="canvas-panel">
+          <div class="canvas-top-bar">
+            <span class="apparatus-tag" id="stitchTag">เทคนิค: การเนาผ้า (Basting)</span>
+            <span class="status-badge" id="stepBadge">ขั้นที่ 0 / 6</span>
+          </div>
+
+          <!-- STITCH SELECTOR -->
+          <div class="stitch-selector" id="stitchSelector">
+            <button class="st-btn active" data-stitch="basting_even">1. การเนา (เท่ากัน)</button>
+            <button class="st-btn" data-stitch="basting_uneven">2. การเนา (ไม่เท่ากัน)</button>
+            <button class="st-btn" data-stitch="backstitch">3. การด้นถอยหลัง</button>
+            <button class="st-btn" data-stitch="slipstitch">4. การสอยซ่อนด้าย</button>
+          </div>
+
+          <!-- SIMULATION CANVAS -->
+          <div class="canvas-frame">
+            <canvas id="stitchCanvas" width="660" height="340"></canvas>
+          </div>
+
+          <!-- STEP CONTROLS -->
+          <div class="sim-controls">
+            <button class="btn primary-action" id="nextStepBtn">▶ เย็บขั้นถัดไป</button>
+            <button class="btn" id="autoPlayBtn">▶▶ เล่นอัตโนมัติ</button>
+            <button class="btn" id="flipSideBtn">🔄 พลิกดูด้านหลังผ้า</button>
+            <button class="btn" id="resetStitchBtn">↺ เริ่มใหม่</button>
+          </div>
+
+          <div class="step-instruction-box" id="stepInstructionBox"></div>
+        </div>
+
+        <!-- RIGHT: TECHNIQUE INSPECTOR -->
+        <div class="inspector-panel">
+          <div class="info-card" id="techniqueDetailsCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 2: COMPARISON & FUNDAMENTALS
+         ============================================================ -->
+    <section class="mode-section hidden" id="mode-compare">
+      <div class="info-card">
+        <div class="card-kicker">HOME ECONOMICS • HAND SEWING FUNDAMENTALS</div>
+        <h2>ตารางเปรียบเทียบการเนา การด้นถอยหลัง และการสอยซ่อนด้าย</h2>
+        <p class="guide-intro">
+          การเย็บผ้าด้วยมือแบ่งออกเป็น <strong>การเย็บชั่วคราว</strong> (เพื่อยึดตำแหน่งผ้าก่อนเย็บจริง) และ <strong>การเย็บถาวร</strong> (เพื่อความแข็งแรงหรือเก็บความเรียบร้อยของริมผ้า) โดยเลือกใช้ด้ายสีตัดกับผ้าสำหรับการเนา และใช้ด้ายสีกลมกลืนกับผ้าสำหรับการด้นถอยหลังและสอยซ่อนด้าย
+        </p>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>หัวข้อเปรียบเทียบ</th>
+                <th>การเนา (Basting)</th>
+                <th>การด้นถอยหลัง (Backstitch)</th>
+                <th>การสอยซ่อนด้าย (Slip Stitch)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ลักษณะการใช้งาน</strong></td>
+                <td>เย็บชั่วคราว (ต้องเลาะออกภายหลัง)</td>
+                <td>เย็บถาวร (รับแรงดึงได้สูง)</td>
+                <td>เย็บถาวร (เน้นความประณีต ซ่อนรอยด้าย)</td>
+              </tr>
+              <tr>
+                <td><strong>ทิศทางการเดินเข็ม</strong></td>
+                <td>แทงเข็มขึ้น-ลงไปข้างหน้าเรื่อยๆ (ขวาไปซ้าย)</td>
+                <td>แทงย้อนกลับลงรูเดิมด้านหลัง แล้วแทงทะลุไปข้างหน้า 2 ช่วง</td>
+                <td>สะกิดเส้นด้ายผ้าล่าง 1–2 เส้น แล้วสอดเข็มเข้าในสันทบผ้าพับ</td>
+              </tr>
+              <tr>
+                <td><strong>ลักษณะฝีเข็มด้านหน้า</strong></td>
+                <td>เส้นประห่างๆ (ช่วงยาว 0.5–1.5 ซม.)</td>
+                <td>เส้นด้ายเรียงต่อกันเป็นเส้นตรงคล้ายฝีเข็มจักร</td>
+                <td>แทบมองไม่เห็นเส้นด้าย (เห็นเพียงจุดเล็กๆ หรือซ่อนมิด)</td>
+              </tr>
+              <tr>
+                <td><strong>ลักษณะฝีเข็มด้านหลัง</strong></td>
+                <td>เส้นประสลับช่องว่าง</td>
+                <td>เส้นด้ายซ้อนเหลื่อมกันยาวกว่าด้านหน้า</td>
+                <td>เห็นเส้นด้ายพาดเฉียงสั้นๆ บริเวณรอยพับด้านใน</td>
+              </tr>
+              <tr>
+                <td><strong>ตัวอย่างชิ้นงาน</strong></td>
+                <td>เนาตะเข็บก่อนเนาจักร, เนาจีบกระโปรง, เนาชายผ้า</td>
+                <td>เย็บตะเข็บเสื้อผ้าที่ขาด, เย็บเป้ากางเกง, ติดซิป</td>
+                <td>สอยชายกระโปรง, สอยชายกางเกงสแล็ค, สอยริมผ้าเช็ดหน้า</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prep-grid">
+          <div class="prep-box">
+            <h4>1. การสนเข็มและความยาวด้าย</h4>
+            <p>ตัดด้ายยาวประมาณ <strong>45–60 ซม.</strong> (ไม่ยาวเกินไปเพื่อป้องกันด้ายพันกันเป็นปม) ใช้ปลายด้ายด้านที่ตัดจากหลอดสนเข้ารูเข็ม</p>
+          </div>
+          <div class="prep-box">
+            <h4>2. การขมวดปมเริ่มต้น (Knot)</h4>
+            <p>พันปลายด้ายรอบปลายนิ้วชี้ 1–2 รอบ ใช้นิ้วหัวแม่มือคลึงให้เป็นเกลียวแล้วรูดลงมาจนเป็นปมแน่น ซ่อนปมไว้ใต้รอยพับผ้า</p>
+          </div>
+          <div class="prep-box">
+            <h4>3. การผูกปมจบงาน (Fasten Off)</h4>
+            <p>เมื่อเย็บสุดแนว ให้แทงเข็มสะกิดเนื้อผ้าซ้ำที่เดิม 2 ครั้ง คล้องด้ายเป็นห่วงแล้วดึงให้ตึงก่อนตัดด้ายเหลือปลายประมาณ 0.5 ซม.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 3: INTERACTIVE QUIZ
+         ============================================================ -->
+    <section class="mode-section hidden" id="mode-quiz">
+      <div class="info-card">
+        <div class="quiz-top">
+          <div>
+            <div class="card-kicker">PRACTICE &amp; ASSESSMENT</div>
+            <h2>แบบทดสอบสถานการณ์การเลือกใช้ฝีเข็ม</h2>
+          </div>
+          <div class="score-pill" id="quizScoreBadge">คะแนน: 0 / 6</div>
+        </div>
+
+        <div id="quizContainer" class="quiz-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
